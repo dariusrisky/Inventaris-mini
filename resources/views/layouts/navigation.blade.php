@@ -13,7 +13,13 @@
                 <!-- Navigation Links -->
                 <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
-                        {{ __('Dashboard') }}
+                        {{ __('Manage Asset') }}
+                    </x-nav-link>
+                    <x-nav-link :href="route('periperal.index')" :active="request()->routeIs('periperal.index')">
+                        {{ __('Manage Periperal') }}
+                    </x-nav-link>
+                    <x-nav-link :href="route('maintenance.index')" :active="request()->routeIs('maintenance.index')">
+                        {{ __('Maintenance Log') }}
                     </x-nav-link>
                 </div>
             </div>
@@ -34,9 +40,10 @@
                     </x-slot>
 
                     <x-slot name="content">
-                        <x-dropdown-link :href="route('profile.edit')">
+                        {{-- NOT USED --}}
+                        {{-- <x-dropdown-link :href="route('profile.edit')">
                             {{ __('Profile') }}
-                        </x-dropdown-link>
+                        </x-dropdown-link> --}}
 
                         <!-- Authentication -->
                         <form method="POST" action="{{ route('logout') }}">
@@ -80,10 +87,6 @@
             </div>
 
             <div class="mt-3 space-y-1">
-                <x-responsive-nav-link :href="route('profile.edit')">
-                    {{ __('Profile') }}
-                </x-responsive-nav-link>
-
                 <!-- Authentication -->
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
