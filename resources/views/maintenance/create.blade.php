@@ -1,108 +1,114 @@
 <x-app-layout>
 
 <div class="py-10">
-<div class="max-w-4xl mx-auto sm:px-6 lg:px-8">
+    <div class="max-w-4xl mx-auto sm:px-6 lg:px-8">
 
-<div class="flex justify-between items-center mb-6">
-<h2 class="text-2xl font-bold text-gray-800">
-Tambah Perawatan
-</h2>
+        <div class="flex justify-between items-center mb-6">
 
-<a href="{{ route('maintenance.index') }}"
-class="px-4 py-2 bg-gray-600 text-white rounded hover:bg-gray-700">
-Kembali
-</a>
-</div>
+            <h2 class="text-2xl font-bold text-gray-800">
+            Tambah Maintenance
+            </h2>
 
-<div class="bg-white shadow rounded-lg p-6">
+            <a href="{{ route('pengguna.detail', $asset->id) }}"
+            class="px-4 py-2 bg-gray-600 text-white rounded hover:bg-gray-700">
+            Kembali
+            </a>
 
-<form method="POST" action="{{ route('maintenance.store') }}">
-@csrf
-
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-
-<div>
-<label class="block text-sm font-medium text-gray-700">
-Asset
-</label>
-
-<select name="pengguna_asset_id"
-class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
-
-<option value="">Pilih Asset</option>
-
-@foreach($assets as $asset)
-<option value="{{ $asset->id }}">
-{{ $asset->loc_komp }} ({{ $asset->code }})
-</option>
-@endforeach
-
-</select>
-</div>
+        </div>
 
 
-<div>
-<label class="block text-sm font-medium text-gray-700">
-Periperal
-</label>
+        <div class="bg-white shadow rounded-lg p-6">
 
-<select name="periperal_id"
-class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
+            <form method="POST" action="{{ route('maintenance.store') }}">
+            @csrf
 
-<option value="">Tidak ada</option>
+                <input type="hidden" name="pengguna_asset_id" value="{{ $asset->id }}">
 
-@foreach($periperals as $p)
-<option value="{{ $p->id }}">
-{{ $p->nama_perp }}
-</option>
-@endforeach
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
-</select>
-</div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">
+                        Asset
+                        </label>
 
-
-<div>
-<label class="block text-sm font-medium text-gray-700">
-Kondisi Setelah Perawatan
-</label>
-
-<select name="kondisi"
-class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
-<option value="1">Baik</option>
-<option value="0">Rusak</option>
-</select>
-
-</div>
+                        <p class="mt-2 font-semibold text-gray-800">
+                        {{ $asset->loc_komp }} ({{ $asset->code }})
+                        </p>
+                    </div>
 
 
-<div class="md:col-span-2">
-<label class="block text-sm font-medium text-gray-700">
-Deskripsi Perawatan
-</label>
+                    <div>
+                    <label class="block text-sm font-medium text-gray-700">
+                    Periperal
+                    </label>
 
-<textarea
-name="perawatan"
-rows="4"
-class="mt-1 block w-full border-gray-300 rounded-md shadow-sm"
-placeholder="Contoh: Membersihkan debu, mengganti kabel, memperbaiki mouse..."></textarea>
+                    <select name="periperal_id"
+                    class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
 
-</div>
+                    <option value="">Tidak ada periperal</option>
 
-</div>
+                    @foreach($periperals as $p)
 
-<div class="mt-6">
-<button
-type="submit"
-class="px-6 py-2 bg-indigo-600 text-white rounded hover:bg-indigo-700">
-Simpan Perawatan
-</button>
-</div>
+                    <option value="{{ $p->id }}">
+                    {{ $p->nama_perp }}
+                    </option>
 
-</form>
+                    @endforeach
 
-</div>
+                    </select>
+                    </div>
 
-</div>
+
+                    <div>
+                    <label class="block text-sm font-medium text-gray-700">
+                    Kondisi Setelah Perawatan
+                    </label>
+
+                    <select name="kondisi" required
+                    class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
+
+                    <option value="1">Baik</option>
+                    <option value="0">Rusak</option>
+
+                    </select>
+                    </div>
+
+
+                    <div class="md:col-span-2">
+
+                    <label class="block text-sm font-medium text-gray-700">
+                    Deskripsi Maintenance
+                    </label>
+
+                    <textarea
+                    required
+                    name="perawatan"
+                    rows="4"
+                    class="mt-1 block w-full border-gray-300 rounded-md shadow-sm"
+                    placeholder="Contoh: Membersihkan debu, mengganti kabel, memperbaiki mouse..."></textarea>
+
+                    </div>
+
+                </div>
+
+
+                <div class="mt-6">
+
+                    <button
+                    type="submit"
+                    class="px-6 py-2 bg-indigo-600 text-white rounded hover:bg-indigo-700">
+
+                    Simpan Maintenance
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
 </div>
 
 </x-app-layout>

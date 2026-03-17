@@ -90,12 +90,17 @@
             </div>
 
 
-            <!-- RIWAYAT PERAWATAN -->
             <div class="bg-white shadow rounded-lg p-6">
 
-                <h3 class="text-lg font-semibold mb-4">
-                    Riwayat Perawatan
-                </h3>
+                <div class="flex justify-between mb-4">
+                    <h3 class="text-lg font-semibold ">
+                        Riwayat Perawatan
+                    </h3>
+                    <a href="{{ route('maintenance.create', $asset->id) }}"
+                    class="px-4 py-2 bg-indigo-600 text-white rounded">
+                    Tambah Maintenance
+                    </a>
+                </div>
 
                 <ul class="space-y-3">
 

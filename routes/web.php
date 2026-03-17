@@ -20,7 +20,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/periperal/edit/{id}', [PeriperalController::class, 'edit'])->name('periperal.edit');
     Route::put('/periperal/edit/{id}', [PeriperalController::class, 'update'])->name('periperal.update');
     Route::get('/maintenance_log', [PerawatanController::class,'index'])->name('maintenance.index');
-    Route::get('/maintenance_log/new-maintenance', [PerawatanController::class,'create'])->name('maintenance.create');
+    Route::get('/maintenance_log/new-maintenance/{asset}', [PerawatanController::class,'create'])->name('maintenance.create');
     Route::post('/maintenance_log', [PerawatanController::class,'store'])->name('maintenance.store');
 });
 

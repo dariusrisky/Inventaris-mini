@@ -11,9 +11,9 @@
                     <x-text-input 
                         name="search"
                         value="{{ request('search') }}"
-                        placeholder="Cari kode atau lokasi komputer..."
+                        placeholder="Cari kode komputer..."
                     />
-                </form>            
+                </form>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">

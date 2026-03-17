@@ -9,10 +9,47 @@
                 Riwayat Perawatan
             </h2>
 
-            <a href="{{ route('maintenance.create') }}"
-            class="px-4 py-2 bg-indigo-600 text-white rounded hover:bg-indigo-700">
-                Tambah Perawatan
-            </a>
+            <form method="GET" class="mb-6">
+
+                <div class="flex gap-4">
+
+                    <input 
+                    type="text"
+                    name="loc_komp"
+                    value="{{ request('loc_komp') }}"
+                    placeholder="Cari lokasi komputer..."
+                    class="border rounded px-3 py-2 w-60">
+
+                    <select name="kondisi" class="w-32 border rounded p-2">
+                        <option value="">Pilih Kondisi</option>
+                        <option value="1">Baik</option>
+                        <option value="0">Rusak</option>
+                    </select>
+
+                    <input 
+                    type="date"
+                    name="tanggal"
+                    value="{{ request('tanggal') }}"
+                    class="border rounded px-3 py-2">
+
+                    <button 
+                    type="submit"
+                    class="px-4 py-2 bg-indigo-600 text-white rounded">
+
+                    Filter
+
+                    </button>
+
+                    <a href="{{ route('maintenance.index') }}"
+                    class="px-4 py-2 bg-gray-500 text-white rounded">
+
+                    Reset
+
+                    </a>
+
+                </div>
+
+            </form>
 
         </div>
 

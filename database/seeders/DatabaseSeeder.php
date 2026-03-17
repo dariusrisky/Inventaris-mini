@@ -20,14 +20,20 @@ class DatabaseSeeder extends Seeder
         User::factory()->create([
             'name' => 'admin',
             'email' => 'admin@admin',
-            'password'=>'adminbatan'
+            'password' => 'adminbatan',
+        ]);
+
+        User::factory()->create([
+            'name' => 'ADMINISTRATOR',
+            'email' => 'ADMINISTRATOR',
+            'password' => 'ADMINISTRATOR',
         ]);
 
         $this->call([
             PenggunaAssetSeeder::class,
             CatAssetSeeder::class,
             PeriperalSeeder::class,
-            PerawatanSeeder::class
+            PerawatanSeeder::class,
         ]);
     }
 }
