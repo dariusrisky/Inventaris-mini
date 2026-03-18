@@ -3,11 +3,10 @@
 use App\Http\Controllers\PenggunaAssetController;
 use App\Http\Controllers\PerawatanController;
 use App\Http\Controllers\PeriperalController;
+use App\Http\Controllers\WelcomeController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', [WelcomeController::class, 'welcome'])->name('welcome');
 
 Route::get('/dashboard',[PenggunaAssetController::class,'index'])->middleware(['auth', 'verified'])->name('dashboard');
 
