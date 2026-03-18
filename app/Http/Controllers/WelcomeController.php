@@ -7,15 +7,16 @@ use Illuminate\Http\Request;
 
 class WelcomeController extends Controller
 {
-    //
     public function welcome(Request $request)
     {
-        $search = $request->search;
-        $asset = pengguna_asset::query()->when($search, function ($query) use (
-            $search,
-        ) {
-            $query->where('code',$search);
-        });
+        $asset = pengguna_asset::where('code', $request->search)->get();
         return view('welcome', compact('asset'));
+    }
+
+    public function index(Request $request)
+    {
+        $asset = pengguna_asset::where('code', $request->search)->get();
+
+        return response()->json($asset);
     }
 }

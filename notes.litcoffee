@@ -244,3 +244,7 @@ class PerawatanTable extends Model
 </div>
 
 </x-guest-layout>
+
+<!-- <div class="flex flex-wrap justify-center gap-3 pt-4">
+          
+</div> -->

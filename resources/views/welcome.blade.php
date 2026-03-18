@@ -93,7 +93,6 @@
         </div>
 
         <form 
-          action="/search" 
           method="GET"
           class="w-full max-w-2xl relative flex items-center"
         >
@@ -105,21 +104,62 @@
           </div>
           <input
             type="text"
-            name="query"
+            name="search"
+            value="{{ request('search') }}"
             placeholder="masukan kode inventaris"
             class="w-full pl-14 md:pl-16 pr-32 md:pr-40 py-4 md:py-5 bg-slate-50 border-2 border-slate-200 rounded-full text-lg focus:outline-none focus:border-blue-500 focus:bg-white transition-all shadow-inner"
           />
-          <button 
-            type="submit"
-            class="absolute right-2 top-2 bottom-2 bg-blue-600 hover:bg-blue-700 text-white px-6 md:px-8 rounded-full font-semibold transition-colors shadow-md"
-          >
-            Cari Item
-          </button>
+
         </form>
         
-        <div class="flex flex-wrap justify-center gap-3 pt-4">
-          
+        @if(request('search'))
+
+        <div class="w-full max-w-4xl mt-10" id="focus-search">
+
+            @forelse($asset as $item)
+            
+            <div class="bg-white border rounded-xl shadow p-6 mb-4 text-left">
+
+                <div class="flex justify-between items-start mb-3">
+                    <div>
+                        <p class="text-xs font-bold text-blue-600 uppercase">
+                            {{ $item->code }}
+                        </p>
+                        <h3 class="text-xl font-bold text-gray-800">
+                            {{ $item->loc_komp }}
+                        </h3>
+                    </div>
+                </div>
+
+                <p class="text-gray-600 text-sm mb-4">
+                    {{ $item->deskripsi ?? 'Tidak ada deskripsi' }}
+                </p>
+
+                <div class="grid grid-cols-2 gap-2 text-sm border-t pt-3">
+                    <div>
+                        <span class="text-gray-500">ID:</span>
+                        <span class="font-mono">#{{ $item->id }}</span>
+                    </div>
+
+                    <div>
+                        <span class="text-gray-500">Tanggal:</span>
+                        <span>{{ $item->created_at->format('d M Y') }}</span>
+                    </div>
+                </div>
+
+            </div>
+
+            @empty
+
+            <div class="text-gray-500 mt-6">
+                Berikan kode inventaris. Contoh : 00011111
+            </div>
+
+            @endforelse
+
         </div>
+
+        @endif
       </div>
     </section>
 
