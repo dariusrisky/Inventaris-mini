@@ -142,6 +142,13 @@ class PenggunaAssetSeeder extends Seeder
                 'created_at' => now(),
                 'updated_at' => now(),
             ],
+            [
+                'code' => '######################',
+                'loc_komp' => 'Un_Used',
+                'deskripsi' => 'Periperal yang belum digunakan atau ada kerusakan.',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
         ]);
     }
 }
