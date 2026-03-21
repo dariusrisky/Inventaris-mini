@@ -42,12 +42,20 @@
                                 </div>
                             </div>
                         </div>
-
-                        <div class="bg-gray-50 px-6 py-4 flex border-t border-gray-100">
-                            <a href="{{ route('periperal.show', $periperal->id) }}" class="flex-1 text-center py-2 text-sm font-semibold text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 transition">
-                                Detail
-                            </a>
+                        <div class="grid grid-cols-2">
+                            <div class="bg-gray-50 px-2 py-4 flex border-t border-gray-100">
+                                <a href="{{ route('periperal.show', $periperal->id) }}" class="flex-1 text-center py-2 text-sm font-semibold text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 transition">
+                                    Detail
+                                </a>
+                            </div>
+                            <div class="bg-gray-50 px-2 py-4 flex border-t border-gray-100">
+                                <a href="{{ route('periperal.edit', $periperal->id) }}" class="flex-1 text-center py-2 text-sm font-semibold text-white bg-blue-500 border border-gray-300 rounded-md hover:bg-blue-700 transition">
+                                    Manage
+                                </a>
+                            </div>
                         </div>
+
+
                     </div>
                 @empty
                      <div class="col-span-full py-12 bg-white rounded-xl border-2 border-dashed border-gray-300 flex flex-col items-center justify-center">
