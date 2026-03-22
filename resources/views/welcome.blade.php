@@ -26,7 +26,7 @@
             <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
             <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
         </svg>
-        <span class="text-xl font-bold tracking-tight">Merbabu<span class="text-slate-800">Inv</span></span>
+        <span class="text-xl font-bold tracking-tight">Inventaris<span class="text-slate-800">MINI</span></span>
       </div>
       <nav class="hidden md:flex gap-6 text-sm font-medium text-slate-600">
         <x-primary-button>
@@ -59,7 +59,7 @@
           <div class="absolute inset-0 bg-blue-100 rounded-full blur-3xl opacity-50 transform translate-x-10 translate-y-10"></div>
           <div class="relative border-8 border-white shadow-2xl rounded-3xl overflow-hidden bg-white">
             <img 
-              src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+              src="{{ asset('heroes.png') }}" 
               alt="Admin Profile" 
               class="w-72 h-72 md:w-96 md:h-96 object-cover"
             />
@@ -147,6 +147,36 @@
                     </div>
                 </div>
 
+                <div class="mt-6">
+                    <h4 class="text-md font-bold text-gray-700 mb-3">Periperal Terpasang</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+                        @forelse($item->periperals as $periperal)
+                            <div class="bg-gray-50 p-3 rounded-lg border">
+                                <p class="font-semibold">{{ $periperal->nama_perp }}</p>
+                                <p class="text-gray-600">{{ $periperal->deskripsi }}</p>
+                            </div>
+                        @empty
+                            <p class="text-gray-500">Tidak ada periperal terpasang.</p>
+                        @endforelse
+                    </div>
+                </div>
+
+                <div class="mt-6">
+                    <h4 class="text-md font-bold text-gray-700 mb-3">Riwayat Perawatan (3 Terakhir)</h4>
+                    <ul class="space-y-3">
+                        @forelse($item->perawatans as $perawatan)
+                            <li class="border-l-4 border-blue-500 pl-4 py-2 bg-gray-50 rounded-r-lg">
+                                <p class="text-sm text-gray-600">{{ $perawatan->perawatan }}</p>
+                                <div class="text-xs text-gray-500 mt-2 flex justify-between items-center">
+                                    <span>{{ $perawatan->created_at->format('d M Y') }}</span>
+                                </div>
+                            </li>
+                        @empty
+                            <p class="text-gray-500">Tidak ada riwayat perawatan.</p>
+                        @endforelse
+                    </ul>
+                </div>
+                {{-- Untuk Periperal & Perawatan  --}}
             </div>
 
             @empty
